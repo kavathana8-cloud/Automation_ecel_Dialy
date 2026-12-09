@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/
+backups/
+daily_reports/
+inbox_pdfs/
+*.log
+~$*.xlsx
+.pytest_cache/

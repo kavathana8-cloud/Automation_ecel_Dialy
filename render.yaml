@@ -1,0 +1,38 @@
+services:
+  - type: web
+    name: warehouse-stock-telegram-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_FALLBACK_MODELS
+        value: gemini-3.5-flash,gemini-3.1-flash-lite
+      - key: EXCEL_FILE_PATH
+        value: ទិន្ន័យស្តុក_ឆៅ+ឆ្អិន_ឃ្លាំង_A_.xlsx
+      - key: DEFAULT_TARGET_SHEET
+        value: 1-WH-SC
+      - key: AUTO_APPROVE
+        value: "true"
+      - key: FORCE_OUT_ONLY
+        value: "true"
+      - key: TZ_OFFSET_HOURS
+        value: "7"
+      - key: ALLOWED_CHAT_IDS
+        sync: false
+      # Optional: Uncomment below if you upgrade to Render Starter Plan with a Persistent Disk
+      # - key: DATA_DIR
+      #   value: /var/data
+    # disk:
+    #   name: warehouse-data
+    #   mountPath: /var/data
+    #   sizeGB: 1
